@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davide Antonelli — Ingegnere, Developer &amp; Docente</title>
+    <meta name="description" content="Portfolio ufficiale di Davide Antonelli: sviluppo web app, strumenti didattici interattivi, ripetizioni 1-to-1 e contenuti tech.">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .hero-mesh {
+            background-image:
+                linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(139, 92, 246, 0.16) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+            background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%, 100% 100%;
+        }
+        .dark .hero-mesh {
+            background-image:
+                linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+                radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.24) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(139, 92, 246, 0.22) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.14) 0px, transparent 50%);
+            background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%, 100% 100%;
+        }
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.9s infinite;
+            margin-left: 2px;
+            color: #6366f1;
+        }
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-[14px] bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 flex items-center justify-center text-white font-display font-extrabold text-base shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                    DA
+                </div>
+                <div>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight block leading-none">Davide Antonelli</span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide uppercase">Code • Teach • Create</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#featured" data-i18n="nav_featured" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Hub Didattico</a>
+                <a href="#video-demo" data-i18n="nav_video" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Video Demo</a>
+                <a href="#projects" data-i18n="nav_projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Progetti</a>
+                <a href="#services" data-i18n="nav_services" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Servizi</a>
+                <a href="#creator" data-i18n="nav_creator" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Canali</a>
+                <a href="#contact" data-i18n="nav_contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contatti</a>
+            </nav>
+
+            <!-- Controls: Language Switcher, Theme Toggle, CTA -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- IT / EN Toggle -->
+                <button id="langToggle" type="button" aria-label="Cambia lingua / Switch language"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold tracking-wider border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 hover:border-indigo-500 transition-all flex items-center gap-1.5">
+                    <span id="langFlag">🇮🇹</span>
+                    <span id="langLabel">IT</span>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="themeToggle" type="button" aria-label="Cambia tema"
+                    class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all">
+                    <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a href="#contact" data-i18n="nav_cta"
+                    class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-500/25 transition-all">
+                    Contattami
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" type="button" aria-label="Menu"
+                    class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2.5">
+            <a href="#featured" data-i18n="nav_featured" class="block py-2 text-sm font-medium hover:text-indigo-600">Hub Didattico</a>
+            <a href="#video-demo" data-i18n="nav_video" class="block py-2 text-sm font-medium hover:text-indigo-600">Video Demo</a>
+            <a href="#projects" data-i18n="nav_projects" class="block py-2 text-sm font-medium hover:text-indigo-600">Progetti</a>
+            <a href="#services" data-i18n="nav_services" class="block py-2 text-sm font-medium hover:text-indigo-600">Servizi</a>
+            <a href="#creator" data-i18n="nav_creator" class="block py-2 text-sm font-medium hover:text-indigo-600">Canali</a>
+            <a href="#contact" data-i18n="nav_contact_mobile" class="block py-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">Contattami / Ripetizioni &rarr;</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-mesh relative overflow-hidden pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Availability Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 border border-indigo-200/80 dark:border-indigo-500/30 shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span data-i18n="hero_badge" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+                            Disponibile per ripetizioni 1-to-1, progetti web &amp; collaborazioni
+                        </span>
+                    </div>
+
+                    <!-- Dynamic Role Line -->
+                    <div class="h-8 flex items-center">
+                        <span class="text-sm sm:text-base font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                            &gt;_ <span id="roleTyping" class="typing-cursor">Ingegnere &amp; Sviluppatore</span>
+                        </span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 data-i18n="hero_title" class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-slate-900 dark:text-white">
+                        Costruisco applicazioni web, strumenti didattici e contenuti tech
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p data-i18n="hero_subtitle" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                        Sono Davide Antonelli: unisco ingegneria, sviluppo full-stack e didattica pratica per trasformare concetti complessi in piattaforme intuitive, tutorial chiari e lezioni su misura.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                        <a href="#featured"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[20px] text-sm sm:text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:brightness-110 shadow-xl shadow-indigo-600/25 transition-all">
+                            <span data-i18n="hero_cta_primary">Esplora Hub Didattico</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                        <a href="#contact"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[20px] text-sm sm:text-base font-bold text-slate-800 dark:text-white bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 shadow-sm transition-all">
+                            <span data-i18n="hero_cta_secondary">Contattami / Ripetizioni</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Proof Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 max-w-xl">
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Full-Stack</div>
+                            <div data-i18n="metric_1" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Node.js, SQL &amp; UI Moderne</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-indigo-600 dark:text-indigo-400">1-to-1</div>
+                            <div data-i18n="metric_2" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ripetizioni &amp; Mentoring</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400">EduTech</div>
+                            <div data-i18n="metric_3" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Piattaforme &amp; Video Dev</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Glassmorphism Code & Architecture Preview Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-lg animate-float">
+                        <div class="absolute -inset-2 rounded-[24px] bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400 opacity-25 blur-2xl"></div>
+
+                        <div class="relative rounded-[20px] bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden">
+                            <!-- Top Window Bar -->
+                            <div class="px-4 py-3 bg-slate-100/90 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">davide-antonelli — workspace</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">READY</span>
+                            </div>
+
+                            <!-- Simulated Code Snippet -->
+                            <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed bg-slate-950 text-slate-200 overflow-x-auto">
+                                <div class="text-slate-500">// Profile &amp; Core Stack</div>
+                                <div><span class="text-violet-400">const</span> <span class="text-emerald-300">developer</span> = {</div>
+                                <div class="pl-4"><span class="text-indigo-300">name</span>: <span class="text-amber-300">"Davide Antonelli"</span>,</div>
+                                <div class="pl-4"><span class="text-indigo-300">role</span>: <span class="text-amber-300">"Engineer, Dev &amp; Educator"</span>,</div>
+                                <div class="pl-4"><span class="text-indigo-300">stack</span>: [<span class="text-emerald-300">"Node.js"</span>, <span class="text-emerald-300">"SQLite"</span>, <span class="text-emerald-300">"JS"</span>, <span class="text-emerald-300">"Tailwind"</span>],</div>
+                                <div class="pl-4"><span class="text-indigo-300">flagship</span>: <span class="text-amber-300">"Hub Didattico LMS"</span></div>
+                                <div>};</div>
+                            </div>
+
+                            <!-- Live App Mini Stats -->
+                            <div class="p-5 bg-white dark:bg-slate-900 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Flagship Project</p>
+                                        <p class="font-display font-bold text-base text-slate-900 dark:text-white">Hub Didattico LMS</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
+                                        100% Custom Build
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2.5 text-center">
+                                    <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/70">
+                                        <div class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">Quiz</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Timer + Random</div>
+                                    </div>
+                                    <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/70">
+                                        <div class="text-base font-extrabold text-violet-600 dark:text-violet-400">Charts</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Registro &amp; CSV</div>
+                                    </div>
+                                    <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/70">
+                                        <div class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">/lab</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Sandbox Live</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED CASE STUDY: HUB DIDATTICO ==================== -->
+    <section id="featured" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span data-i18n="featured_tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 mb-3">
+                        Progetto in Evidenza • Case Study
+                    </span>
+                    <h2 data-i18n="featured_title" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        Hub Didattico — Full-Stack LMS &amp; Interactive Lab
+                    </h2>
+                </div>
+                <button type="button" id="openCaseModalBtn"
+                    class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-all shadow-sm">
+                    <span data-i18n="featured_arch_btn">Architettura Tecnica</span>
+                    <span>&rarr;</span>
+                </button>
+            </div>
+
+            <!-- Interactive Switcher Card -->
+            <div class="rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+                <!-- Module Tabs -->
+                <div class="flex flex-wrap border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 p-2 gap-2">
+                    <button type="button" data-tab="dashboard"
+                        class="case-tab active flex-1 min-w-[200px] px-4 py-3 rounded-2xl text-left transition-all bg-indigo-600 text-white shadow-md">
+                        <div class="text-xs font-bold uppercase opacity-80">Modulo 01</div>
+                        <div data-i18n="tab1_title" class="font-display font-bold text-sm sm:text-base">Dashboard &amp; Gestione Classi</div>
+                    </button>
+                    <button type="button" data-tab="quiz"
+                        class="case-tab flex-1 min-w-[200px] px-4 py-3 rounded-2xl text-left transition-all text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">
+                        <div class="text-xs font-bold uppercase opacity-70">Modulo 02</div>
+                        <div data-i18n="tab2_title" class="font-display font-bold text-sm sm:text-base">Quiz a Tempo &amp; Registro Voti</div>
+                    </button>
+                    <button type="button" data-tab="lab"
+                        class="case-tab flex-1 min-w-[200px] px-4 py-3 rounded-2xl text-left transition-all text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">
+                        <div class="text-xs font-bold uppercase opacity-70">Modulo 03</div>
+                        <div data-i18n="tab3_title" class="font-display font-bold text-sm sm:text-base">Laboratorio Interattivo (/lab)</div>
+                    </button>
+                </div>
+
+                <!-- Tab Content Grid -->
+                <div class="p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Description Side -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <h3 id="tabHeading" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+                            Controllo totale per docenti e studenti in un'unica vista
+                        </h3>
+                        <p id="tabDesc" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Pannello amministratore per pubblicare dispense, assegnare progetti con consegna file e filtrare al volo ogni contenuto per classe o parola chiave. Gli studenti accedono solo ai materiali della propria classe e ricevono voti e feedback diretti.
+                        </p>
+                        <ul id="tabBullets" class="space-y-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Ricerca istantanea client-side su lezioni, quiz e progetti</li>
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Controllo accessi per ruolo (Docente / Studente)</li>
+                            <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Modifica rapida inline e visibilità attivabile con 1 clic</li>
+                        </ul>
+
+                        <!-- Tech Badges -->
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Node.js</span>
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Express</span>
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SQLite</span>
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">EJS</span>
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Bootstrap 5</span>
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Chart.js</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive UI Preview + Real Screenshot Frame Side -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div id="tabVisual" class="rounded-[20px] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-inner">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <!-- Dedicated Real Screenshot Frame -->
+                        <!-- GUIDA RAPIDA: Quando hai gli screenshot reali, sostituisci il contenuto interno di questo riquadro con <img src="img/dashboard.png" alt="Screenshot Hub Didattico" class="w-full h-auto rounded-xl object-cover"> -->
+                        <div id="screenshotFrame" class="rounded-[20px] border-2 border-dashed border-indigo-300/80 dark:border-indigo-500/30 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                    📸
+                                </div>
+                                <div>
+                                    <div id="screenshotTitle" class="text-sm font-bold text-slate-900 dark:text-white">
+                                        Screenshot reale: Home &amp; Dashboard
+                                    </div>
+                                    <p data-i18n="screenshot_note" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        Spazio pronto per lo screenshot reale dell'app (ti basterà inserire un tag &lt;img src="..."&gt; qui dentro).
+                                    </p>
+                                </div>
+                            </div>
+                            <span data-i18n="screenshot_badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">
+                                Slot Immagine 16:9
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIDEO DEMO SHOWCASE SECTION ==================== -->
+    <section id="video-demo" class="py-16 lg:py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span data-i18n="video_tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 mb-3">
+                    Dietro le Quinte • Video Showcase
+                </span>
+                <h2 data-i18n="video_title" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                    Come Costruisco Queste Web App
+                </h2>
+                <p data-i18n="video_sub" class="text-slate-600 dark:text-slate-300">
+                    Un tour pratico dentro il codice, le scelte architetturali e il funzionamento reale dell'Hub Didattico.
+                </p>
+            </div>
+
+            <!-- Video Player Card -->
+            <!-- GUIDA RAPIDA YOUTUBE: Quando pubblichi il video su YouTube, imposta data-youtube-embed="https://www.youtube.com/embed/ID_DEL_VIDEO" qui sotto oppure sostituisci il placeholder con il tuo <iframe> -->
+            <div id="videoDemoContainer" data-youtube-embed=""
+                class="max-w-4xl mx-auto rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                
+                <!-- 16:9 Stylish Coming Soon Video Placeholder -->
+                <div class="relative aspect-video bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col items-center justify-center p-6 sm:p-10 text-center text-white overflow-hidden">
+                    <!-- Decorative glows -->
+                    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+
+                    <!-- Animated Play Pulse Button -->
+                    <button type="button" id="videoPlaceholderBtn"
+                        class="relative group mb-5 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-2xl shadow-indigo-500/40 hover:scale-105 transition-transform">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-30"></span>
+                        <svg class="w-8 h-8 ml-1 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"></path>
+                        </svg>
+                    </button>
+
+                    <span data-i18n="video_badge" class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-3">
+                        🎬 Primo Video Demo in Arrivo
+                    </span>
+
+                    <h3 data-i18n="video_ep_title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold max-w-2xl leading-snug">
+                        Episodio 01: Come ho costruito l'Hub Didattico da zero con Node.js e SQLite
+                    </h3>
+
+                    <p data-i18n="video_ep_desc" class="text-xs sm:text-sm text-slate-300 max-w-xl mt-2.5 leading-relaxed">
+                        Registrazione in preparazione: login a ruoli, motore quiz con timer, grafici dei voti e laboratorio interattivo spiegati passo dopo passo.
+                    </p>
+                </div>
+
+                <!-- Episode Outline Bar -->
+                <div class="p-5 sm:p-6 bg-white dark:bg-slate-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">01. Architettura &amp; DB</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">02. Quiz &amp; Timer</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">03. Registro &amp; /lab</span>
+                    </div>
+                    <a href="#contact" data-i18n="video_notify_cta" class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                        Vuoi suggerire un argomento per il video? Scrivimi &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS GRID SECTION ==================== -->
+    <section id="projects" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 data-i18n="projects_title" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                    Progetti &amp; Build in Corso
+                </h2>
+                <p data-i18n="projects_sub" class="text-slate-600 dark:text-slate-300">
+                    Ogni progetto nasce da un'esigenza reale nella didattica o nello sviluppo e viene documentato passo dopo passo.
+                </p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button type="button" data-filter="all" data-i18n="filter_all"
+                    class="project-filter px-4 py-2 rounded-full text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all">
+                    Tutti
+                </button>
+                <button type="button" data-filter="webapp" data-i18n="filter_webapp"
+                    class="project-filter px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-all">
+                    Web App
+                </button>
+                <button type="button" data-filter="didattica" data-i18n="filter_edu"
+                    class="project-filter px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-all">
+                    Didattica &amp; Lab
+                </button>
+                <button type="button" data-filter="upcoming" data-i18n="filter_soon"
+                    class="project-filter px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-all">
+                    In Arrivo
+                </button>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- Card 1: Hub Didattico -->
+                <article data-category="webapp didattica"
+                    class="project-card group rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/20 backdrop-blur-sm">CASE STUDY</span>
+                            <span class="text-2xl">💻</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl">Hub Didattico LMS</h3>
+                            <p class="text-xs text-indigo-100">Piattaforma completa per classi, quiz e lab</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <p data-i18n="proj1_desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Applicazione web full-stack con autenticazione a ruoli, timer per le verifiche, registro voti con grafici Chart.js, esportazione CSV e laboratorio interattivo.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Node.js</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">SQLite</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Chart.js</span>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <a href="#featured" data-i18n="proj1_link" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Esplora i dettagli &rarr;</a>
+                                <a href="#video-demo" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white">Video Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Upcoming Project 1 -->
+                <article data-category="didattica upcoming"
+                    class="project-card group rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-slate-800 via-indigo-950 to-violet-900 p-6 flex flex-col justify-between text-white">
+                        <div class="flex justify-between items-center">
+                            <span data-i18n="badge_soon" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">IN ARRIVO</span>
+                            <span class="text-2xl">🧪</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl">Visual Algorithm &amp; SQL Sandbox</h3>
+                            <p class="text-xs text-slate-300">Simulatore visivo passo-passo nel browser</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <p data-i18n="proj2_desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Ambiente interattivo per visualizzare algoritmi di ordinamento, strutture dati e query SQL in tempo reale. Pensato per studenti delle superiori, università e autodidatti.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">JavaScript</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Canvas / SVG</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">EduTech</span>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span data-i18n="proj_dev_status" class="text-xs font-bold text-amber-600 dark:text-amber-400">🚧 Sviluppo in corso</span>
+                                <a href="#contact" data-i18n="proj_suggest" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Proponi un'idea</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Upcoming Project 2 -->
+                <article data-category="webapp upcoming"
+                    class="project-card group rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-emerald-600 via-teal-700 to-indigo-800 p-6 flex flex-col justify-between text-white">
+                        <div class="flex justify-between items-center">
+                            <span data-i18n="badge_soon" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/20 backdrop-blur-sm">IN ARRIVO</span>
+                            <span class="text-2xl">⚡</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl">Smart Study &amp; Focus Planner</h3>
+                            <p class="text-xs text-emerald-100">Produttività per studenti e developer</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <p data-i18n="proj3_desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Web app leggera per pianificare sessioni di studio o coding, tracciare gli obiettivi settimanali e generare report chiari sui progressi senza distrazioni.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Web App</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">LocalStorage / API</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tailwind</span>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                <span data-i18n="proj_dev_status" class="text-xs font-bold text-amber-600 dark:text-amber-400">🚧 Sviluppo in corso</span>
+                                <a href="#contact" data-i18n="proj_suggest" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Proponi un'idea</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES & COLLABORATIONS ==================== -->
+    <section id="services" class="py-20 lg:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span data-i18n="services_tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300 mb-3">
+                    Servizi &amp; Collaborazioni
+                </span>
+                <h2 data-i18n="services_title" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                    Come Possiamo Lavorare Insieme
+                </h2>
+                <p data-i18n="services_sub" class="text-slate-600 dark:text-slate-300">
+                    Che tu voglia migliorare nelle materie tecniche, sviluppare un portale su misura o collaborare su contenuti tech, scegli il percorso più adatto.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Service 1: Ripetizioni & Mentoring (Highlighted Hostinger-style card) -->
+                <div class="relative rounded-[20px] bg-white dark:bg-slate-900 border-2 border-indigo-600 p-7 sm:p-8 shadow-2xl shadow-indigo-500/10 flex flex-col justify-between">
+                    <div class="absolute -top-3.5 left-7 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow">
+                        <span data-i18n="srv1_badge">Più Richiesto • 1-to-1</span>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-2xl">
+                            🎓
+                        </div>
+                        <h3 data-i18n="srv1_title" class="text-2xl font-extrabold">Ripetizioni &amp; Mentoring 1-to-1</h3>
+                        <p data-i18n="srv1_desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Lezioni individuali chiare e pratiche su Informatica, Programmazione, Basi di Dati (SQL) e Matematica / Materie Tecniche per scuole superiori, università o autodidatti.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200 pt-2">
+                            <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-400 font-bold">✓</span> <span data-i18n="srv1_b1">Informatica, Programmazione Web &amp; Basi di Dati SQL</span></li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-400 font-bold">✓</span> <span data-i18n="srv1_b2">Matematica &amp; Materie Tecniche con metodo pratico</span></li>
+                            <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-400 font-bold">✓</span> <span data-i18n="srv1_b3">Preparazione verifiche, esami e progetti guidati</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-7 mt-6 border-t border-slate-100 dark:border-slate-800">
+                        <a href="#contact" data-select-interest="Ripetizioni"
+                            class="service-cta w-full inline-flex items-center justify-center px-5 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 shadow-lg shadow-indigo-600/20 transition-all">
+                            <span data-i18n="srv1_cta">Prenota una Lezione</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Sviluppo Web App & Portali Su Misura -->
+                <div class="rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 sm:p-8 shadow-lg flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl">
+                            🚀
+                        </div>
+                        <h3 data-i18n="srv2_title" class="text-2xl font-extrabold">Sviluppo Web App &amp; Portali Su Misura</h3>
+                        <p data-i18n="srv2_desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Realizzazione di applicazioni web in Node.js e SQLite, dashboard didattiche o gestionali leggere e siti vetrina moderni veloci e responsive.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200 pt-2">
+                            <li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span> <span data-i18n="srv2_b1">Dashboard didattiche, gestionali e portali a ruoli</span></li>
+                            <li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span> <span data-i18n="srv2_b2">Stack leggero e affidabile (Node.js, SQLite, Tailwind)</span></li>
+                            <li class="flex items-start gap-2"><span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span> <span data-i18n="srv2_b3">Design pulito ottimizzato per desktop e mobile</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-7 mt-6 border-t border-slate-100 dark:border-slate-800">
+                        <a href="#contact" data-select-interest="Sviluppo Web"
+                            class="service-cta w-full inline-flex items-center justify-center px-5 py-3.5 rounded-2xl text-sm font-bold text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-all">
+                            <span data-i18n="srv2_cta">Richiedi un Preventivo</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Collaborazioni & Content Creation -->
+                <div class="rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 sm:p-8 shadow-lg flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center text-2xl">
+                            🎬
+                        </div>
+                        <h3 data-i18n="srv3_title" class="text-2xl font-extrabold">Collaborazioni &amp; Content Creation</h3>
+                        <p data-i18n="srv3_desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Partnership su video tecnici, recensioni di strumenti dev, tutorial pratici e progetti didattici sviluppati in collaborazione.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200 pt-2">
+                            <li class="flex items-start gap-2"><span class="text-violet-600 dark:text-violet-400 font-bold">✓</span> <span data-i18n="srv3_b1">Video tecnici e tutorial passo-passo su YouTube</span></li>
+                            <li class="flex items-start gap-2"><span class="text-violet-600 dark:text-violet-400 font-bold">✓</span> <span data-i18n="srv3_b2">Recensioni e demo pratiche di strumenti per developer</span></li>
+                            <li class="flex items-start gap-2"><span class="text-violet-600 dark:text-violet-400 font-bold">✓</span> <span data-i18n="srv3_b3">Progetti didattici e format divulgativi condivisi</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-7 mt-6 border-t border-slate-100 dark:border-slate-800">
+                        <a href="#contact" data-select-interest="Collaborazione"
+                            class="service-cta w-full inline-flex items-center justify-center px-5 py-3.5 rounded-2xl text-sm font-bold text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-all">
+                            <span data-i18n="srv3_cta">Proponi una Collaborazione</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOCIAL & CONTENT CREATOR HUB ==================== -->
+    <section id="creator" class="py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="rounded-[24px] bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-8 sm:p-12 shadow-2xl border border-indigo-500/20 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-emerald-300">
+                            Canali &amp; Community
+                        </span>
+                        <h2 data-i18n="creator_title" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                            Canali Social in Apertura
+                        </h2>
+                        <p data-i18n="creator_sub" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Sto preparando i miei canali ufficiali per condividere tutorial di programmazione, dietro le quinte delle mie web app e pillole tecniche. Clicca per ricevere un avviso!
+                        </p>
+                    </div>
+
+                    <!-- Social Cards (Coming Soon state, ready to activate with real href when created) -->
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                        <!-- YouTube -->
+                        <a href="#" data-social-channel="YouTube"
+                            class="social-coming-soon p-5 rounded-[20px] bg-white/5 hover:bg-white/10 border border-white/10 hover:border-rose-400/50 transition-all group cursor-pointer">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold">▶</span>
+                                <span data-i18n="social_soon_badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                    In arrivo
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">YouTube</h3>
+                            <p data-i18n="yt_desc" class="text-xs text-slate-300 mt-1">Tutorial completi, devlog e "Come creo queste app da zero".</p>
+                        </a>
+
+                        <!-- TikTok -->
+                        <a href="#" data-social-channel="TikTok"
+                            class="social-coming-soon p-5 rounded-[20px] bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 transition-all group cursor-pointer">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold">♪</span>
+                                <span data-i18n="social_soon_badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                    In arrivo
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">TikTok</h3>
+                            <p data-i18n="tt_desc" class="text-xs text-slate-300 mt-1">Pillole di codice, demo rapide da 30s e tips per studenti.</p>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="#" data-social-channel="Instagram"
+                            class="social-coming-soon p-5 rounded-[20px] bg-white/5 hover:bg-white/10 border border-white/10 hover:border-fuchsia-400/50 transition-all group cursor-pointer">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 flex items-center justify-center font-bold">◈</span>
+                                <span data-i18n="social_soon_badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                    In arrivo
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">Instagram</h3>
+                            <p data-i18n="ig_desc" class="text-xs text-slate-300 mt-1">UI showcase, Reels tecnici, aggiornamenti progetti e Q&amp;A.</p>
+                        </a>
+
+                        <!-- GitHub -->
+                        <a href="#" data-social-channel="GitHub"
+                            class="social-coming-soon p-5 rounded-[20px] bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-400/50 transition-all group cursor-pointer">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold">&lt;/&gt;</span>
+                                <span data-i18n="social_soon_badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                    In arrivo
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg">GitHub</h3>
+                            <p data-i18n="gh_desc" class="text-xs text-slate-300 mt-1">Repository dei progetti pubblici, template ed esempi didattici.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT / BOOKING SECTION ==================== -->
+    <section id="contact" class="py-20 lg:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="rounded-[24px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden grid md:grid-cols-12">
+                
+                <!-- Left Info Column -->
+                <div class="md:col-span-5 bg-gradient-to-b from-indigo-600 to-violet-700 text-white p-8 sm:p-10 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span data-i18n="contact_badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15">
+                            Contatto Diretto
+                        </span>
+                        <h2 data-i18n="contact_title" class="text-3xl font-extrabold leading-tight">
+                            Parliamo del tuo obiettivo
+                        </h2>
+                        <p data-i18n="contact_sub" class="text-sm text-indigo-100 leading-relaxed">
+                            Scrivimi per prenotare una lezione 1-to-1, richiedere una web app su misura o proporre una collaborazione. Rispondo personalmente entro 24 ore.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-8">
+                        <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                            <div class="text-xs text-indigo-200 mb-1">Email Diretta</div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="directEmailText" class="font-mono text-sm text-indigo-300 truncate">antonellidavide99@gmail.com</span>
+                                <button type="button" id="copyEmailBtn"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 hover:bg-indigo-50 transition-all shrink-0">
+                                    <span id="copyEmailLabel" data-i18n="copy_btn">Copia</span>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-xs text-indigo-200">
+                            📍 Lezioni &amp; Consulenze Online (Meet / Zoom) • Italia
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Form -->
+                <div class="md:col-span-7 p-8 sm:p-10">
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label for="senderName" data-i18n="form_name" class="block text-sm font-bold mb-1.5">Nome</label>
+                            <input type="text" id="senderName" required data-i18n-placeholder="ph_name" placeholder="Es. Marco Rossi"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label for="senderEmail" data-i18n="form_email" class="block text-sm font-bold mb-1.5">La tua Email</label>
+                            <input type="email" id="senderEmail" required data-i18n-placeholder="ph_email" placeholder="marco@email.com"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label for="interestSelect" data-i18n="form_interest" class="block text-sm font-bold mb-1.5">Argomento</label>
+                            <select id="interestSelect"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm font-medium">
+                                <option value="Ripetizioni" data-i18n="opt_tutoring">🎓 Ripetizioni &amp; Mentoring 1-to-1</option>
+                                <option value="Sviluppo Web" data-i18n="opt_webdev">🚀 Sviluppo Web App / Portale Su Misura</option>
+                                <option value="Collaborazione" data-i18n="opt_collab">🎬 Collaborazione &amp; Content Creation</option>
+                                <option value="Altro" data-i18n="opt_other">💬 Altro / Informazioni</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="senderMessage" data-i18n="form_msg" class="block text-sm font-bold mb-1.5">Messaggio</label>
+                            <textarea id="senderMessage" rows="4" required data-i18n-placeholder="ph_msg" placeholder="Raccontami brevemente di cosa hai bisogno..."
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3.5 px-6 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 shadow-lg shadow-indigo-600/25 transition-all">
+                            <span data-i18n="form_submit">Prepara &amp; Invia Email &rarr;</span>
+                        </button>
+
+                        <!-- Confirmation Banner -->
+                        <div id="formFeedback" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm font-medium">
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-10 text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <span class="font-display font-bold text-slate-900 dark:text-white">© 2026 Davide Antonelli</span>
+                <span>•</span>
+                <span data-i18n="footer_tagline">Ingegnere, Developer &amp; Docente.</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#featured" data-i18n="nav_featured" class="hover:text-indigo-600 dark:hover:text-indigo-400">Hub Didattico</a>
+                <a href="#video-demo" data-i18n="nav_video" class="hover:text-indigo-600 dark:hover:text-indigo-400">Video Demo</a>
+                <a href="#services" data-i18n="nav_services" class="hover:text-indigo-600 dark:hover:text-indigo-400">Servizi</a>
+                <a href="#contact" data-i18n="nav_contact" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contatti</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastBanner" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-2xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <span id="toastIcon">🔔</span>
+        <span id="toastMessage">Canale in apertura a breve! Seguimi presto.</span>
+    </div>
+
+    <!-- ==================== CASE STUDY ARCHITECTURE MODAL ==================== -->
+    <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[24px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
+            <div class="flex items-center justify-between">
+                <h3 data-i18n="modal_title" class="text-xl sm:text-2xl font-extrabold">Hub Didattico — Stack &amp; Architettura</h3>
+                <button type="button" id="closeCaseModalBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold">✕</button>
+            </div>
+            <p data-i18n="modal_sub" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Progettato per essere leggero, veloce e completamente autonomo senza dipendenze esterne pesanti:
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">Backend &amp; Auth</div>
+                    <p data-i18n="modal_c1" class="text-xs text-slate-600 dark:text-slate-400">Node.js + Express con sessioni protette, password hashate e controllo permessi separato tra Docenti e Studenti.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="font-bold text-violet-600 dark:text-violet-400 mb-1">Database &amp; Backup</div>
+                    <p data-i18n="modal_c2" class="text-xs text-slate-600 dark:text-slate-400">SQLite relazionale (utenti, classi, materiali, quiz, domande, consegne, risultati) con export CSV e backup database.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="font-bold text-cyan-600 dark:text-cyan-400 mb-1">Motore Verifiche</div>
+                    <p data-i18n="modal_c3" class="text-xs text-slate-600 dark:text-slate-400">Timer configurabile, domande e opzioni randomizzate per ogni studente e blocco automatico della doppia consegna.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">UI &amp; Analytics</div>
+                    <p data-i18n="modal_c4" class="text-xs text-slate-600 dark:text-slate-400">Bootstrap 5, Dark Mode sincronizzata su tutte le viste, grafici dinamici con Chart.js e laboratorio /lab integrato.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        (function () {
+            const DIRECT_EMAIL = 'antonellidavide99@gmail.com';
+            let currentLang = 'it';
+            let activeTabKey = 'dashboard';
+
+            /* ---------------- 1. TOAST HELPER ---------------- */
+            const toastBanner = document.getElementById('toastBanner');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+            let toastTimer = null;
+
+            function showToast(msg, icon = '🔔') {
+                toastIcon.textContent = icon;
+                toastMessage.textContent = msg;
+                toastBanner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBanner.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                }, 3200);
+            }
+
+            /* ---------------- 2. THEME TOGGLE (LIGHT / DARK) ---------------- */
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const savedTheme = localStorage.getItem('portfolio_theme');
+
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                localStorage.setItem('portfolio_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            });
+
+            /* ---------------- 3. MOBILE MENU ---------------- */
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            /* ---------------- 4. ROLE TYPING ANIMATION (IT / EN) ---------------- */
+            const rolesByLang = {
+                it: ['Ingegnere & Sviluppatore', 'Docente & Content Creator', 'Full-Stack Builder'],
+                en: ['Engineer & Developer', 'Educator & Content Creator', 'Full-Stack Builder']
+            };
+            const roleEl = document.getElementById('roleTyping');
+            let roleIdx = 0;
+            let charIdx = rolesByLang.it[0].length;
+            let deleting = true;
+
+            function typeLoop() {
+                const list = rolesByLang[currentLang];
+                const current = list[roleIdx % list.length];
+                if (deleting) {
+                    charIdx = Math.max(0, charIdx - 1);
+                    roleEl.textContent = current.substring(0, charIdx);
+                    if (charIdx === 0) {
+                        deleting = false;
+                        roleIdx = (roleIdx + 1) % list.length;
+                        setTimeout(typeLoop, 320);
+                        return;
+                    }
+                    setTimeout(typeLoop, 42);
+                } else {
+                    charIdx++;
+                    roleEl.textContent = current.substring(0, charIdx);
+                    if (charIdx >= current.length) {
+                        deleting = true;
+                        setTimeout(typeLoop, 1800);
+                        return;
+                    }
+                    setTimeout(typeLoop, 70);
+                }
+            }
+            setTimeout(typeLoop, 1800);
+
+            /* ---------------- 5. CASE STUDY INTERACTIVE TABS ---------------- */
+            const tabContentData = {
+                it: {
+                    dashboard: {
+                        heading: "Controllo totale per docenti e studenti in un'unica vista",
+                        desc: "Pannello amministratore per pubblicare dispense, assegnare progetti con consegna file e filtrare al volo ogni contenuto per classe o parola chiave. Gli studenti accedono solo ai materiali della propria classe e ricevono voti e feedback diretti.",
+                        bullets: [
+                            "Ricerca istantanea client-side su lezioni, quiz e progetti",
+                            "Controllo accessi per ruolo (Docente / Studente)",
+                            "Modifica rapida inline e visibilità attivabile con 1 clic"
+                        ],
+                        screenshotLabel: "Screenshot reale: Home & Dashboard",
+                        visual: `
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                                    <div class="flex items-center gap-2 text-sm text-slate-400"><span>🔍</span><span>Cerca lezioni, verifiche o progetti...</span></div>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">3 Classi Attive</span>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">LEZIONE • 4A</span>
+                                            <span class="text-xs text-slate-400">PDF</span>
+                                        </div>
+                                        <div class="font-bold text-sm">Architettura Client-Server &amp; HTTP</div>
+                                        <div class="mt-3 flex gap-2">
+                                            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Scarica</span>
+                                            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800">✏️ Modifica</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-violet-500/15 text-violet-600 dark:text-violet-400">PROGETTO • 5B</span>
+                                            <span class="text-xs font-bold text-emerald-500">Voto: 9/10</span>
+                                        </div>
+                                        <div class="font-bold text-sm">Database Relazionale &amp; Query SQL</div>
+                                        <div class="mt-3 text-xs text-slate-500 dark:text-slate-400">"Ottima normalizzazione delle tabelle!"</div>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    quiz: {
+                        heading: "Verifiche a tempo con randomizzazione e registro voti",
+                        desc: "Ogni verifica genera un ordine casuale delle domande e delle opzioni per ciascuno studente, con countdown automatico e registro voti dotato di KPI, grafici Chart.js ed esportazione CSV.",
+                        bullets: [
+                            "Timer configurabile con invio automatico allo scadere",
+                            "Calcolo punteggio in decimi e blocco doppio svolgimento",
+                            "Grafici di rendimento per classe ed export CSV immediato"
+                        ],
+                        screenshotLabel: "Screenshot reale: Registro Voti & Grafici Chart.js",
+                        visual: `
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-3 gap-2.5 text-center">
+                                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="text-xs text-slate-400">Media Classe</div>
+                                        <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">7.8 / 10</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="text-xs text-slate-400">Sufficienze</div>
+                                        <div class="text-xl font-extrabold text-emerald-500">89%</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="text-xs text-slate-400">Export</div>
+                                        <div class="text-xl font-extrabold text-violet-500">CSV ✓</div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                                    <div class="flex justify-between text-xs font-bold">
+                                        <span>Distribuzione Voti — Verifica Reti</span>
+                                        <span class="text-indigo-500">Chart.js Live</span>
+                                    </div>
+                                    <div class="flex items-end gap-2 h-20 pt-2">
+                                        <div class="flex-1 bg-rose-400/80 rounded-t-md h-1/4"></div>
+                                        <div class="flex-1 bg-amber-400/80 rounded-t-md h-2/4"></div>
+                                        <div class="flex-1 bg-indigo-500 rounded-t-md h-4/5"></div>
+                                        <div class="flex-1 bg-emerald-500 rounded-t-md h-full"></div>
+                                        <div class="flex-1 bg-cyan-500 rounded-t-md h-3/5"></div>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    lab: {
+                        heading: "Laboratorio interattivo (/lab) e sandbox di coding",
+                        desc: "Uno spazio /lab integrato per sperimentare concetti pratici direttamente dal browser, affiancato da un pannello rapido per gestire gli studenti e resettare le password.",
+                        bullets: [
+                            "Ambiente /lab interattivo con tema Chiaro/Scuro sincronizzato",
+                            "Esperimenti guidati e sandbox di codice nel browser",
+                            "Gestione studenti con filtri istantanei e backup del database"
+                        ],
+                        screenshotLabel: "Screenshot reale: Laboratorio Interattivo (/lab)",
+                        visual: `
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                                    <div>
+                                        <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">MODULO /LAB</div>
+                                        <div class="font-bold text-sm">Esperimenti &amp; Coding Sandbox</div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Attivo</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 text-xs">
+                                    <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800">
+                                        <span class="font-bold">l.verdi <span class="ml-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">4A</span></span>
+                                        <span class="text-slate-400">🔑 Reset • 🗑️ Elimina</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-1">
+                                        <span class="font-bold">g.bianchi <span class="ml-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">5B</span></span>
+                                        <span class="text-slate-400">🔑 Reset • 🗑️ Elimina</span>
+                                    </div>
+                                </div>
+                            </div>`
+                    }
+                },
+                en: {
+                    dashboard: {
+                        heading: "Complete control for teachers and students in one view",
+                        desc: "Admin panel to publish lessons, assign file-based projects, and filter content instantly by class or keyword. Students only see their class materials and receive direct grades and feedback.",
+                        bullets: [
+                            "Instant client-side search across lessons, quizzes, and projects",
+                            "Role-based access control (Teacher / Student)",
+                            "Quick inline editing and 1-click visibility toggles"
+                        ],
+                        screenshotLabel: "Real Screenshot: Home & Dashboard",
+                        visual: `
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                                    <div class="flex items-center gap-2 text-sm text-slate-400"><span>🔍</span><span>Search lessons, quizzes, or projects...</span></div>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">3 Active Classes</span>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">LESSON • 4A</span>
+                                            <span class="text-xs text-slate-400">PDF</span>
+                                        </div>
+                                        <div class="font-bold text-sm">Client-Server Architecture &amp; HTTP</div>
+                                        <div class="mt-3 flex gap-2">
+                                            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Download</span>
+                                            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800">✏️ Edit</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-violet-500/15 text-violet-600 dark:text-violet-400">PROJECT • 5B</span>
+                                            <span class="text-xs font-bold text-emerald-500">Grade: 9/10</span>
+                                        </div>
+                                        <div class="font-bold text-sm">Relational Databases &amp; SQL Queries</div>
+                                        <div class="mt-3 text-xs text-slate-500 dark:text-slate-400">"Great table normalization!"</div>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    quiz: {
+                        heading: "Timed quizzes with randomization and gradebook",
+                        desc: "Each assessment randomizes question and answer order per student with an automatic countdown timer, paired with a gradebook featuring KPIs, Chart.js graphs, and CSV export.",
+                        bullets: [
+                            "Configurable timer with automatic submission on timeout",
+                            "Automatic 10-point scoring and duplicate-attempt lock",
+                            "Class performance charts and 1-click CSV export"
+                        ],
+                        screenshotLabel: "Real Screenshot: Gradebook & Chart.js Analytics",
+                        visual: `
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-3 gap-2.5 text-center">
+                                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="text-xs text-slate-400">Class Avg</div>
+                                        <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">7.8 / 10</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="text-xs text-slate-400">Pass Rate</div>
+                                        <div class="text-xl font-extrabold text-emerald-500">89%</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                        <div class="text-xs text-slate-400">Export</div>
+                                        <div class="text-xl font-extrabold text-violet-500">CSV ✓</div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                                    <div class="flex justify-between text-xs font-bold">
+                                        <span>Score Distribution — Networking Quiz</span>
+                                        <span class="text-indigo-500">Chart.js Live</span>
+                                    </div>
+                                    <div class="flex items-end gap-2 h-20 pt-2">
+                                        <div class="flex-1 bg-rose-400/80 rounded-t-md h-1/4"></div>
+                                        <div class="flex-1 bg-amber-400/80 rounded-t-md h-2/4"></div>
+                                        <div class="flex-1 bg-indigo-500 rounded-t-md h-4/5"></div>
+                                        <div class="flex-1 bg-emerald-500 rounded-t-md h-full"></div>
+                                        <div class="flex-1 bg-cyan-500 rounded-t-md h-3/5"></div>
+                                    </div>
+                                </div>
+                            </div>`
+                    },
+                    lab: {
+                        heading: "Interactive laboratory (/lab) and coding sandboxes",
+                        desc: "An integrated /lab space to test practical concepts right in the browser, alongside a fast panel to manage students and reset passwords.",
+                        bullets: [
+                            "Interactive /lab environment with synced Light/Dark theme",
+                            "Guided experiments and browser coding sandboxes",
+                            "Student management with instant search and DB backups"
+                        ],
+                        screenshotLabel: "Real Screenshot: Interactive Laboratory (/lab)",
+                        visual: `
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                                    <div>
+                                        <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">MODULE /LAB</div>
+                                        <div class="font-bold text-sm">Experiments &amp; Coding Sandboxes</div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Active</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 text-xs">
+                                    <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800">
+                                        <span class="font-bold">l.verdi <span class="ml-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">4A</span></span>
+                                        <span class="text-slate-400">🔑 Reset • 🗑️ Delete</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-1">
+                                        <span class="font-bold">g.bianchi <span class="ml-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">5B</span></span>
+                                        <span class="text-slate-400">🔑 Reset • 🗑️ Delete</span>
+                                    </div>
+                                </div>
+                            </div>`
+                    }
+                }
+            };
+
+            function renderCaseTab(tabKey) {
+                activeTabKey = tabKey;
+                const data = tabContentData[currentLang][tabKey];
+                document.getElementById('tabHeading').textContent = data.heading;
+                document.getElementById('tabDesc').textContent = data.desc;
+                document.getElementById('tabBullets').innerHTML = data.bullets
+                    .map(b => `<li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span> ${b}</li>`)
+                    .join('');
+                document.getElementById('tabVisual').innerHTML = data.visual;
+                document.getElementById('screenshotTitle').textContent = data.screenshotLabel;
+
+                document.querySelectorAll('.case-tab').forEach(btn => {
+                    const isMatch = btn.dataset.tab === tabKey;
+                    btn.classList.toggle('bg-indigo-600', isMatch);
+                    btn.classList.toggle('text-white', isMatch);
+                    btn.classList.toggle('shadow-md', isMatch);
+                    btn.classList.toggle('text-slate-700', !isMatch);
+                    btn.classList.toggle('dark:text-slate-300', !isMatch);
+                });
+            }
+
+            renderCaseTab('dashboard');
+
+            document.querySelectorAll('.case-tab').forEach(btn => {
+                btn.addEventListener('click', () => renderCaseTab(btn.dataset.tab));
+            });
+
+            /* ---------------- 6. PROJECT FILTER PILLS ---------------- */
+            document.querySelectorAll('.project-filter').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const filter = pill.dataset.filter;
+                    document.querySelectorAll('.project-filter').forEach(p => {
+                        const active = p === pill;
+                        p.classList.toggle('bg-indigo-600', active);
+                        p.classList.toggle('text-white', active);
+                        p.classList.toggle('bg-white', !active);
+                        p.classList.toggle('dark:bg-slate-900', !active);
+                        p.classList.toggle('text-slate-700', !active);
+                        p.classList.toggle('dark:text-slate-300', !active);
+                    });
+
+                    document.querySelectorAll('.project-card').forEach(card => {
+                        const cats = card.dataset.category || '';
+                        const show = filter === 'all' || cats.includes(filter);
+                        card.classList.toggle('hidden', !show);
+                    });
+                });
+            });
+
+            /* ---------------- 7. SERVICE CTA PRE-SELECTS INTEREST ---------------- */
+            document.querySelectorAll('.service-cta').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const interest = btn.dataset.selectInterest;
+                    const select = document.getElementById('interestSelect');
+                    if (interest && select) select.value = interest;
+                });
+            });
+
+            /* ---------------- 8. VIDEO PLACEHOLDER & COMING SOON SOCIALS ---------------- */
+            const videoContainer = document.getElementById('videoDemoContainer');
+            const videoPlaceholderBtn = document.getElementById('videoPlaceholderBtn');
+            videoPlaceholderBtn.addEventListener('click', () => {
+                const embedUrl = videoContainer.getAttribute('data-youtube-embed');
+                if (embedUrl && embedUrl.trim() !== '') {
+                    videoContainer.innerHTML = `<div class="aspect-video w-full"><iframe class="w-full h-full" src="${embedUrl}" title="Davide Antonelli Video Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+                } else {
+                    showToast(
+                        currentLang === 'it'
+                            ? 'Il primo video demo è in fase di registrazione! Torna presto.'
+                            : 'The first demo video is being recorded! Check back soon.',
+                        '🎬'
+                    );
+                }
+            });
+
+            document.querySelectorAll('.social-coming-soon').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (!href || href === '#') {
+                        e.preventDefault();
+                        const channel = link.getAttribute('data-social-channel') || 'Social';
+                        showToast(
+                            currentLang === 'it'
+                                ? `Canale ${channel} in apertura a breve! Seguimi presto.`
+                                : `${channel} channel launching soon! Stay tuned.`,
+                            '🚀'
+                        );
+                    }
+                });
+            });
+
+            /* ---------------- 9. COPY EMAIL & MAILTO CONTACT FORM ---------------- */
+            const copyEmailBtn = document.getElementById('copyEmailBtn');
+            const copyEmailLabel = document.getElementById('copyEmailLabel');
+            copyEmailBtn.addEventListener('click', () => {
+                const tempInput = document.createElement('input');
+                tempInput.value = DIRECT_EMAIL;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyEmailLabel.textContent = currentLang === 'it' ? 'Copiata ✓' : 'Copied ✓';
+                showToast(
+                    currentLang === 'it'
+                        ? 'Email copiata: antonellidavide99@gmail.com'
+                        : 'Email copied: antonellidavide99@gmail.com',
+                    '📋'
+                );
+                setTimeout(() => {
+                    copyEmailLabel.textContent = currentLang === 'it' ? 'Copia Email' : 'Copy Email';
+                }, 2200);
+            });
+
+            const contactForm = document.getElementById('contactForm');
+            const formFeedback = document.getElementById('formFeedback');
+            const directEmail = 'antonellidavide99@gmail.com';
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('senderName').value.trim();
+                const email = document.getElementById('senderEmail').value.trim();
+                const interest = document.getElementById('interestSelect').value;
+                const message = document.getElementById('senderMessage').value.trim();
+
+                // Build a pre-filled mailto link so users can send directly from their mail client
+                const subject = encodeURIComponent(`[Portfolio] ${interest} — ${name}`);
+                const body = encodeURIComponent(
+                    `Nome: ${name}\nEmail: ${email}\nInteresse: ${interest}\n\nMessaggio:\n${message}`
+                );
+                const mailtoUrl = `mailto:${directEmail}?subject=${subject}&body=${body}`;
+
+                formFeedback.classList.remove('hidden');
+                formFeedback.innerHTML = currentLang === 'it'
+                    ? `✅ Grazie <strong>${name}</strong>! La tua richiesta per <strong>${interest}</strong> è pronta. <a href="${mailtoUrl}" class="underline font-bold">Apri client email</a> per inviarla a <strong>${directEmail}</strong>.`
+                    : `✅ Thank you <strong>${name}</strong>! Your inquiry regarding <strong>${interest}</strong> is ready. <a href="${mailtoUrl}" class="underline font-bold">Open mail client</a> to send it to <strong>${directEmail}</strong>.`;
+
+                // Trigger mailto cleanly without interrupting page state
+                const mailLink = document.createElement('a');
+                mailLink.href = mailtoUrl;
+                document.body.appendChild(mailLink);
+                mailLink.click();
+                document.body.removeChild(mailLink);
+
+                contactForm.reset();
+            });
+
+            /* ---------------- 10. CASE STUDY MODAL ---------------- */
+            const caseModal = document.getElementById('caseModal');
+            document.getElementById('openCaseModalBtn').addEventListener('click', () => {
+                caseModal.classList.remove('hidden');
+                caseModal.classList.add('flex');
+            });
+            document.getElementById('closeCaseModalBtn').addEventListener('click', () => {
+                caseModal.classList.add('hidden');
+                caseModal.classList.remove('flex');
+            });
+            caseModal.addEventListener('click', (e) => {
+                if (e.target === caseModal) {
+                    caseModal.classList.add('hidden');
+                    caseModal.classList.remove('flex');
+                }
+            });
+
+            /* ---------------- 11. BILINGUAL IT / EN DICTIONARY ---------------- */
+            const translations = {
+                it: {
+                    nav_featured: "Hub Didattico",
+                    nav_video: "Video Demo",
+                    nav_projects: "Progetti",
+                    nav_services: "Servizi",
+                    nav_creator: "Canali",
+                    nav_contact: "Contatti",
+                    nav_contact_mobile: "Contattami / Ripetizioni →",
+                    nav_cta: "Contattami",
+                    hero_badge: "Disponibile per ripetizioni 1-to-1, progetti web & collaborazioni",
+                    hero_title: "Costruisco applicazioni web, strumenti didattici e contenuti tech",
+                    hero_subtitle: "Sono Davide Antonelli: unisco ingegneria, sviluppo full-stack e didattica pratica per trasformare concetti complessi in piattaforme intuitive, tutorial chiari e lezioni su misura.",
+                    hero_cta_primary: "Esplora Hub Didattico",
+                    hero_cta_secondary: "Contattami / Ripetizioni",
+                    metric_1: "Node.js, SQL & UI Moderne",
+                    metric_2: "Ripetizioni & Mentoring",
+                    metric_3: "Piattaforme & Video Dev",
+                    featured_tag: "Progetto in Evidenza • Case Study",
+                    featured_title: "Hub Didattico — Full-Stack LMS & Interactive Lab",
+                    featured_arch_btn: "Architettura Tecnica",
+                    tab1_title: "Dashboard & Gestione Classi",
+                    tab2_title: "Quiz a Tempo & Registro Voti",
+                    tab3_title: "Laboratorio Interattivo (/lab)",
+                    screenshot_note: "Spazio pronto per lo screenshot reale dell'app (ti basterà inserire un tag <img src=\"...\"> qui dentro).",
+                    screenshot_badge: "Slot Immagine 16:9",
+                    video_tag: "Dietro le Quinte • Video Showcase",
+                    video_title: "Come Costruisco Queste Web App",
+                    video_sub: "Un tour pratico dentro il codice, le scelte architetturali e il funzionamento reale dell'Hub Didattico.",
+                    video_badge: "🎬 Primo Video Demo in Arrivo",
+                    video_ep_title: "Episodio 01: Come ho costruito l'Hub Didattico da zero con Node.js e SQLite",
+                    video_ep_desc: "Registrazione in preparazione: login a ruoli, motore quiz con timer, grafici dei voti e laboratorio interattivo spiegati passo dopo passo.",
+                    video_notify_cta: "Vuoi suggerire un argomento per il video? Scrivimi →",
+                    projects_title: "Progetti & Build in Corso",
+                    projects_sub: "Ogni progetto nasce da un'esigenza reale nella didattica o nello sviluppo e viene documentato passo dopo passo.",
+                    filter_all: "Tutti",
+                    filter_webapp: "Web App",
+                    filter_edu: "Didattica & Lab",
+                    filter_soon: "In Arrivo",
+                    proj1_desc: "Applicazione web full-stack con autenticazione a ruoli, timer per le verifiche, registro voti con grafici Chart.js, esportazione CSV e laboratorio interattivo.",
+                    proj1_link: "Esplora i dettagli →",
+                    badge_soon: "IN ARRIVO",
+                    proj2_desc: "Ambiente interattivo per visualizzare algoritmi di ordinamento, strutture dati e query SQL in tempo reale. Pensato per studenti delle superiori, università e autodidatti.",
+                    proj3_desc: "Web app leggera per pianificare sessioni di studio o coding, tracciare gli obiettivi settimanali e generare report chiari sui progressi senza distrazioni.",
+                    proj_dev_status: "🚧 Sviluppo in corso",
+                    proj_suggest: "Proponi un'idea",
+                    services_tag: "Servizi & Collaborazioni",
+                    services_title: "Come Possiamo Lavorare Insieme",
+                    services_sub: "Che tu voglia migliorare nelle materie tecniche, sviluppare un portale su misura o collaborare su contenuti tech, scegli il percorso più adatto.",
+                    srv1_badge: "Più Richiesto • 1-to-1",
+                    srv1_title: "Ripetizioni & Mentoring 1-to-1",
+                    srv1_desc: "Lezioni individuali chiare e pratiche su Informatica, Programmazione, Basi di Dati (SQL) e Matematica / Materie Tecniche per scuole superiori, università o autodidatti.",
+                    srv1_b1: "Informatica, Programmazione Web & Basi di Dati SQL",
+                    srv1_b2: "Matematica & Materie Tecniche con metodo pratico",
+                    srv1_b3: "Preparazione verifiche, esami e progetti guidati",
+                    srv1_cta: "Prenota una Lezione",
+                    srv2_title: "Sviluppo Web App & Portali Su Misura",
+                    srv2_desc: "Realizzazione di applicazioni web in Node.js e SQLite, dashboard didattiche o gestionali leggere e siti vetrina moderni veloci e responsive.",
+                    srv2_b1: "Dashboard didattiche, gestionali e portali a ruoli",
+                    srv2_b2: "Stack leggero e affidabile (Node.js, SQLite, Tailwind)",
+                    srv2_b3: "Design pulito ottimizzato per desktop e mobile",
+                    srv2_cta: "Richiedi un Preventivo",
+                    srv3_title: "Collaborazioni & Content Creation",
+                    srv3_desc: "Partnership su video tecnici, recensioni di strumenti dev, tutorial pratici e progetti didattici sviluppati in collaborazione.",
+                    srv3_b1: "Video tecnici e tutorial passo-passo su YouTube",
+                    srv3_b2: "Recensioni e demo pratiche di strumenti per developer",
+                    srv3_b3: "Progetti didattici e format divulgativi condivisi",
+                    srv3_cta: "Proponi una Collaborazione",
+                    creator_title: "Canali Social in Apertura",
+                    creator_sub: "Sto preparando i miei canali ufficiali per condividere tutorial di programmazione, dietro le quinte delle mie web app e pillole tecniche. Clicca per ricevere un avviso!",
+                    social_soon_badge: "In arrivo",
+                    yt_desc: "Tutorial completi, devlog e \"Come creo queste app da zero\".",
+                    tt_desc: "Pillole di codice, demo rapide da 30s e tips per studenti.",
+                    ig_desc: "UI showcase, Reels tecnici, aggiornamenti progetti e Q&A.",
+                    gh_desc: "Repository dei progetti pubblici, template ed esempi didattici.",
+                    contact_badge: "Contatto Diretto",
+                    contact_title: "Parliamo del tuo obiettivo",
+                    contact_sub: "Scrivimi per prenotare una lezione 1-to-1, richiedere una web app su misura o proporre una collaborazione. Rispondo personalmente entro 24 ore.",
+                    direct_email_label: "Email Diretta",
+                    copy_btn: "Copia Email",
+                    location_note: "📍 Lezioni & Consulenze Online (Meet / Zoom) • Italia",
+                    form_name: "Nome",
+                    form_email: "La tua Email",
+                    form_interest: "Argomento",
+                    opt_tutoring: "🎓 Ripetizioni & Mentoring 1-to-1",
+                    opt_webdev: "🚀 Sviluppo Web App / Portale Su Misura",
+                    opt_collab: "🎬 Collaborazione & Content Creation",
+                    opt_other: "💬 Altro / Informazioni",
+                    form_msg: "Messaggio",
+                    ph_name: "Es. Marco Rossi",
+                    ph_email: "marco@email.com",
+                    ph_msg: "Raccontami brevemente di cosa hai bisogno...",
+                    form_submit: "Prepara & Invia Email →",
+                    footer_tagline: "Ingegnere, Developer & Docente.",
+                    modal_title: "Hub Didattico — Stack & Architettura",
+                    modal_sub: "Progettato per essere leggero, veloce e completamente autonomo senza dipendenze esterne pesanti:",
+                    modal_c1: "Node.js + Express con sessioni protette, password hashate e controllo permessi separato tra Docenti e Studenti.",
+                    modal_c2: "SQLite relazionale (utenti, classi, materiali, quiz, domande, consegne, risultati) con export CSV e backup database.",
+                    modal_c3: "Timer configurabile, domande e opzioni randomizzate per ogni studente e blocco automatico della doppia consegna.",
+                    modal_c4: "Bootstrap 5, Dark Mode sincronizzata su tutte le viste, grafici dinamici con Chart.js e laboratorio /lab integrato."
+                },
+                en: {
+                    nav_featured: "Hub Didattico",
+                    nav_video: "Video Demo",
+                    nav_projects: "Projects",
+                    nav_services: "Services",
+                    nav_creator: "Channels",
+                    nav_contact: "Contact",
+                    nav_contact_mobile: "Contact / Tutoring →",
+                    nav_cta: "Contact Me",
+                    hero_badge: "Available for 1-to-1 tutoring, web apps & collaborations",
+                    hero_title: "I build web apps, educational tools & tech content",
+                    hero_subtitle: "I'm Davide Antonelli: blending engineering, full-stack development, and hands-on teaching to turn complex topics into intuitive platforms, clear tutorials, and tailored lessons.",
+                    hero_cta_primary: "Explore Hub Didattico",
+                    hero_cta_secondary: "Contact / Tutoring",
+                    metric_1: "Node.js, SQL & Modern UIs",
+                    metric_2: "1-to-1 Tutoring & Mentoring",
+                    metric_3: "Platforms & Dev Videos",
+                    featured_tag: "Featured Project • Case Study",
+                    featured_title: "Hub Didattico — Full-Stack LMS & Interactive Lab",
+                    featured_arch_btn: "Tech Architecture",
+                    tab1_title: "Dashboard & Class Management",
+                    tab2_title: "Timed Quizzes & Gradebook",
+                    tab3_title: "Interactive Laboratory (/lab)",
+                    screenshot_note: "Dedicated frame for your real app screenshot (just drop an <img src=\"...\"> tag inside here).",
+                    screenshot_badge: "16:9 Image Slot",
+                    video_tag: "Behind the Scenes • Video Showcase",
+                    video_title: "How I Build These Web Apps",
+                    video_sub: "A practical tour inside the codebase, architectural decisions, and live workflows of Hub Didattico.",
+                    video_badge: "🎬 First Demo Video Coming Soon",
+                    video_ep_title: "Episode 01: How I built Hub Didattico from scratch with Node.js and SQLite",
+                    video_ep_desc: "Recording in progress: role-based login, timed quiz engine, grade analytics charts, and interactive lab explained step by step.",
+                    video_notify_cta: "Want to suggest a topic for the video? Message me →",
+                    projects_title: "Projects & Upcoming Builds",
+                    projects_sub: "Every project solves a real need in education or software development and is documented step by step.",
+                    filter_all: "All",
+                    filter_webapp: "Web Apps",
+                    filter_edu: "Education & Lab",
+                    filter_soon: "Coming Soon",
+                    proj1_desc: "Full-stack web app with role-based auth, timed assessments, Chart.js gradebook analytics, CSV export, and an interactive learning lab.",
+                    proj1_link: "Explore details →",
+                    badge_soon: "COMING SOON",
+                    proj2_desc: "Interactive browser sandbox to visualize sorting algorithms, data structures, and SQL queries in real time for high-school and university students.",
+                    proj3_desc: "Lightweight web app to plan study or coding blocks, track weekly goals, and generate clean progress reports without distractions.",
+                    proj_dev_status: "🚧 In development",
+                    proj_suggest: "Suggest an idea",
+                    services_tag: "Services & Collaborations",
+                    services_title: "How We Can Work Together",
+                    services_sub: "Whether you want to excel in technical subjects, launch a custom web portal, or collaborate on tech content, choose the right path.",
+                    srv1_badge: "Most Popular • 1-to-1",
+                    srv1_title: "1-to-1 Tutoring & Mentoring",
+                    srv1_desc: "Clear, practical private lessons in Computer Science, Programming, Databases (SQL), and Mathematics / STEM subjects for high-school, university, or self-taught learners.",
+                    srv1_b1: "Computer Science, Web Programming & SQL Databases",
+                    srv1_b2: "Mathematics & Technical Subjects with hands-on methods",
+                    srv1_b3: "Exam, test, and capstone project preparation",
+                    srv1_cta: "Book a Session",
+                    srv2_title: "Custom Web Apps & Portals",
+                    srv2_desc: "Development of Node.js & SQLite web applications, lightweight educational or management dashboards, and fast responsive showcase websites.",
+                    srv2_b1: "Educational dashboards, management tools & role-based portals",
+                    srv2_b2: "Lightweight, reliable stack (Node.js, SQLite, Tailwind)",
+                    srv2_b3: "Clean UI optimized for desktop and mobile",
+                    srv2_cta: "Request a Quote",
+                    srv3_title: "Collaborations & Content Creation",
+                    srv3_desc: "Partnerships on technical videos, dev tool reviews, hands-on tutorials, and collaborative educational software projects.",
+                    srv3_b1: "In-depth technical videos & step-by-step tutorials on YouTube",
+                    srv3_b2: "Honest reviews and practical demos of developer tools",
+                    srv3_b3: "Shared educational projects and open learning formats",
+                    srv3_cta: "Propose a Collab",
+                    creator_title: "Social Channels Launching Soon",
+                    creator_sub: "I am setting up my official channels to share coding tutorials, behind-the-scenes of my web apps, and practical tech tips. Click to get notified!",
+                    social_soon_badge: "Coming Soon",
+                    yt_desc: "Full tutorials, devlogs, and \"How I build these apps from scratch\".",
+                    tt_desc: "Bite-sized code tips, 30s quick demos, and student advice.",
+                    ig_desc: "UI showcases, tech Reels, project updates, and quick Q&As.",
+                    gh_desc: "Public repositories, starter templates, and educational code.",
+                    contact_badge: "Direct Contact",
+                    contact_title: "Let's talk about your goal",
+                    contact_sub: "Reach out to book a 1-to-1 session, request a custom web app, or pitch a collaboration. I reply personally within 24 hours.",
+                    direct_email_label: "Direct Email",
+                    copy_btn: "Copy Email",
+                    location_note: "📍 Online Lessons & Consulting (Meet / Zoom) • Italy",
+                    form_name: "Name",
+                    form_email: "Your Email",
+                    form_interest: "Topic",
+                    opt_tutoring: "🎓 1-to-1 Tutoring & Mentoring",
+                    opt_webdev: "🚀 Custom Web App / Portal",
+                    opt_collab: "🎬 Collaboration & Content Creation",
+                    opt_other: "💬 Other / General Inquiry",
+                    form_msg: "Message",
+                    ph_name: "e.g. John Doe",
+                    ph_email: "john@email.com",
+                    ph_msg: "Tell me briefly what you need...",
+                    form_submit: "Prepare & Send Email →",
+                    footer_tagline: "Engineer, Developer & Educator.",
+                    modal_title: "Hub Didattico — Stack & Architecture",
+                    modal_sub: "Engineered to be lightweight, fast, and fully self-contained without heavy external dependencies:",
+                    modal_c1: "Node.js + Express with protected sessions, hashed passwords, and separated Teacher/Student role permissions.",
+                    modal_c2: "Relational SQLite database (users, classes, materials, quizzes, questions, submissions, results) with CSV export & backups.",
+                    modal_c3: "Configurable countdown timer, randomized questions/options per student, and duplicate-attempt lock.",
+                    modal_c4: "Bootstrap 5, synced Light/Dark Mode across all views, dynamic Chart.js analytics, and integrated /lab sandbox."
+                }
+            };
+
+            const langToggle = document.getElementById('langToggle');
+            const langFlag = document.getElementById('langFlag');
+            const langLabel = document.getElementById('langLabel');
+
+            langToggle.addEventListener('click', () => {
+                currentLang = currentLang === 'it' ? 'en' : 'it';
+                htmlEl.lang = currentLang;
+                langFlag.textContent = currentLang === 'it' ? '🇮🇹' : '🇬🇧';
+                langLabel.textContent = currentLang.toUpperCase();
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations[currentLang][key]) {
+                        el.textContent = translations[currentLang][key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (translations[currentLang][key]) {
+                        el.setAttribute('placeholder', translations[currentLang][key]);
+                    }
+                });
+
+                renderCaseTab(activeTabKey);
+            });
+
+            /* ---------------- 12. SCROLL REVEAL ANIMATION ---------------- */
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        })();
+    </script>
+</body>
+</html>
