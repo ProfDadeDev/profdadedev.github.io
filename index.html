@@ -410,8 +410,7 @@
                                 <img id="caseScreenshotImg"
                                     src="img/hub-dashboard-top.png"
                                     alt="Hub Didattico — Dashboard KPI e pannello creazione"
-                                    loading="lazy"
-                                    class="w-full h-full object-cover object-top transition-all duration-300 group-hover:scale-[1.015]">
+                                    class="w-full h-full object-cover object-center transition-all duration-300 group-hover:scale-[1.015]">
 
                                 <!-- Graceful fallback shown automatically only if the PNG is not yet in img/ -->
                                 <div id="screenshotFallback"
@@ -1267,25 +1266,11 @@
             let isHoveringCarousel = false;
             let isLightboxOpen = false;
             let slideAutoTimer = null;
+            let slideRequestId = 0;
 
             function getActiveSlides() {
                 return tabContentData[currentLang][activeTabKey].slides;
             }
-
-            caseScreenshotImg.addEventListener('load', () => {
-                currentImageLoaded = true;
-                caseScreenshotImg.classList.remove('hidden', 'opacity-0');
-                screenshotFallback.classList.add('hidden');
-                screenshotFallback.classList.remove('flex');
-            });
-
-            caseScreenshotImg.addEventListener('error', () => {
-                currentImageLoaded = false;
-                caseScreenshotImg.classList.add('hidden');
-                caseScreenshotImg.classList.remove('opacity-0');
-                screenshotFallback.classList.remove('hidden');
-                screenshotFallback.classList.add('flex');
-            });
 
             function stopAutoSlide() {
                 if (slideAutoTimer) {
@@ -1341,32 +1326,51 @@
                 const slides = getActiveSlides();
                 activeSlideIndex = ((index % slides.length) + slides.length) % slides.length;
                 const slide = slides[activeSlideIndex];
+                const reqId = ++slideRequestId;
 
                 screenshotUrlBar.textContent = slide.urlBar;
                 screenshotCaption.textContent = slide.caption;
                 screenshotExpectedPath.textContent = slide.src;
                 renderSlideDots(slides);
 
-                const applyImg = () => {
-                    caseScreenshotImg.classList.remove('hidden');
-                    screenshotFallback.classList.add('hidden');
-                    screenshotFallback.classList.remove('flex');
-                    caseScreenshotImg.alt = slide.alt;
-                    caseScreenshotImg.src = slide.src;
+                const loader = new Image();
+                loader.onload = () => {
+                    if (reqId !== slideRequestId) return;
+                    currentImageLoaded = true;
 
-                    if (isLightboxOpen) {
-                        lightboxImg.src = slide.src;
-                        lightboxImg.alt = slide.alt;
-                        lightboxCaption.textContent = slide.caption;
+                    const commitSwap = () => {
+                        if (reqId !== slideRequestId) return;
+                        caseScreenshotImg.alt = slide.alt;
+                        caseScreenshotImg.src = slide.src;
+                        caseScreenshotImg.classList.remove('hidden', 'opacity-0');
+                        screenshotFallback.classList.add('hidden');
+                        screenshotFallback.classList.remove('flex');
+
+                        if (isLightboxOpen) {
+                            lightboxImg.src = slide.src;
+                            lightboxImg.alt = slide.alt;
+                            lightboxCaption.textContent = slide.caption;
+                        }
+                    };
+
+                    if (animate && caseScreenshotImg.getAttribute('src') !== slide.src) {
+                        caseScreenshotImg.classList.add('opacity-0');
+                        setTimeout(commitSwap, 140);
+                    } else {
+                        commitSwap();
                     }
                 };
 
-                if (animate && currentImageLoaded) {
-                    caseScreenshotImg.classList.add('opacity-0');
-                    setTimeout(applyImg, 160);
-                } else {
-                    applyImg();
-                }
+                loader.onerror = () => {
+                    if (reqId !== slideRequestId) return;
+                    currentImageLoaded = false;
+                    caseScreenshotImg.classList.add('hidden');
+                    caseScreenshotImg.classList.remove('opacity-0');
+                    screenshotFallback.classList.remove('hidden');
+                    screenshotFallback.classList.add('flex');
+                };
+
+                loader.src = slide.src;
             }
 
             function renderCaseTab(tabKey, resetSlide = true) {
