@@ -326,11 +326,18 @@
                         Hub Didattico — Full-Stack LMS &amp; Interactive Lab
                     </h2>
                 </div>
-                <button type="button" id="openCaseModalBtn"
-                    class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-all shadow-sm">
-                    <span data-i18n="featured_arch_btn">Architettura Tecnica</span>
-                    <span>&rarr;</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+                    <a href="https://github.com/ProfDadeDev/hub-didattico-lms" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all shadow-sm">
+                        <span data-i18n="featured_github_btn">Codice su GitHub</span>
+                        <span>↗</span>
+                    </a>
+                    <button type="button" id="openCaseModalBtn"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-all shadow-sm">
+                        <span data-i18n="featured_arch_btn">Architettura Tecnica</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Interactive Switcher Card -->
@@ -579,9 +586,12 @@
                                 <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">SQLite</span>
                                 <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Chart.js</span>
                             </div>
-                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                                 <a href="#featured" data-i18n="proj1_link" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Esplora i dettagli &rarr;</a>
-                                <a href="#video-demo" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white">Video Demo</a>
+                                <div class="flex items-center gap-3">
+                                    <a href="https://github.com/ProfDadeDev/hub-didattico-lms" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">GitHub ↗</a>
+                                    <a href="#video-demo" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white">Video Demo</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1648,6 +1658,7 @@
                     metric_3: "Piattaforme & Video Dev",
                     featured_tag: "Progetto in Evidenza • Case Study",
                     featured_title: "Hub Didattico — Full-Stack LMS & Interactive Lab",
+                    featured_github_btn: "Codice su GitHub",
                     featured_arch_btn: "Architettura Tecnica",
                     tab1_title: "Dashboard & Gestione Classi",
                     tab2_title: "Quiz a Tempo & Registro Voti",
@@ -1750,6 +1761,7 @@
                     metric_3: "Platforms & Dev Videos",
                     featured_tag: "Featured Project • Case Study",
                     featured_title: "Hub Didattico — Full-Stack LMS & Interactive Lab",
+                    featured_github_btn: "Source on GitHub",
                     featured_arch_btn: "Tech Architecture",
                     tab1_title: "Dashboard & Class Management",
                     tab2_title: "Timed Quizzes & Gradebook",
